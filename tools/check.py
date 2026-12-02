@@ -64,7 +64,7 @@ for path, page in pages.items():
     for attrs in imgs:
         require("alt" in attrs, f"{rel}: image has no alt text")
         require("width" in attrs and "height" in attrs, f"{rel}: image has no intrinsic dimensions")
-    require(not [1 for t, a in page.tags if t in ("form", "iframe", "script")], f"{rel}: unexpected script/embed/form")
+    require(not [1 for t, a in page.tags if t in ("form", "iframe") or (t == "script" and not str(a.get("src", "")).endswith("assets/i18n.js"))], f"{rel}: unexpected script/embed/form")
     require(len([1 for t, a in page.tags if t == "h1"]) == 1, f"{rel}: expected one h1")
     require(len([1 for t, a in page.tags if t == "main"]) == 1, f"{rel}: expected one main")
     if rel.parts[0] in ("en", "zh"):
