@@ -9,7 +9,7 @@ UI = {
         "lang": "en", "name": "Plant Journal", "other": "简体中文", "skip": "Skip to content",
         "nav": [("workflow", "The workflow"), ("editing", "The film"), ("data", "Your records")],
         "support": "Support", "privacy": "Privacy", "terms": "Terms", "licenses": "Acknowledgments",
-        "footer": "A little attention. A lasting record.", "copyright": "Plant Journal · iPhone & iPad",
+        "footer": "A little attention builds a lasting record.", "copyright": "Plant Journal for iPhone & iPad",
         "status": "Available on the U.S. App Store", "toc": "On this page", "updated": "Last updated",
         "site_note": "Static website hosted on GitHub Pages.",
     },
@@ -25,11 +25,11 @@ UI = {
 
 HOME = {
     "en": {
-        "title": "Plant Journal — Make slow growth visible",
+        "title": "Plant Journal: Make slow growth visible",
         "description": "Return to the same view, record plant care, and turn your plant photos into a considered time-lapse. Available for iPhone and iPad on the U.S. App Store.",
         "eyebrow": "For the changes you almost miss",
         "headline": "Slow growth.<br>A story worth keeping.",
-        "intro": "Come back to the same view. Notice the new leaf. Turn a little attention, day after day, into a film of your plant’s growth.",
+        "intro": "Keep one angle each day and film every new leaf.",
         "cta": "Download on the App Store", "secondary": "Get help",
         "frame_title": "Find your way back to the frame", "frame_sub": "A reference for your next photo",
         "photo_alt": "Green plant leaves against a pale background, with an illustrative reference frame",
@@ -44,7 +44,7 @@ HOME = {
             ("Keep the changes together", "Put photos, observations, and completed care in one timeline. Compare the first and latest view, review recent records, and choose what belongs in your film."),
         ],
         "alignment_label": "A reference that stays useful",
-        "alignment_title": "The plant can change.<br>Your viewpoint can stay.",
+        "alignment_title": "Hold your framing<br>while the plant grows.",
         "alignment_intro": "A translucent reference and an assisted outline help you return to your composition. Confirm the guide yourself, especially when leaves overlap or the background is busy.",
         "alignment_features": [
             ("Anchor to what stays still", "Use the pot as a stable reference, rather than trying to make every growing leaf match."),
@@ -53,14 +53,14 @@ HOME = {
         ],
         "screenshot_alt": "Development app screen showing an extracted dashed plant outline and adjustable pot reference",
         "screenshot_caption": "Development screenshot in Chinese, using an example photograph and test record. It demonstrates the reference tools, not a customer result.",
-        "edit_label": "A little polish. Your choice.", "edit_title": "Keep the character.<br>Choose the finish.",
+        "edit_label": "A little polish, your choice", "edit_title": "Keep the character<br>and choose the finish.",
         "edit_intro": "Preview the result before committing to an export. Keep original frames or choose the adjustments that suit this sequence.",
         "edit_cards": [
-            {"label": "The look", "title": "Smoother light.<br>Still your plant.", "body": "Choose reference-area deflicker, color alignment, and plant color protection. See the crop cost of stabilization, then decide what to apply.", "options": [("Exposure & color correction", "Optional"), ("Plant color protection", "Optional"), ("Stabilization & crop", "Preview first")]},
-            {"label": "The pace", "title": "Real time.<br>Or a story rhythm.", "body": "Organize the film by actual photo times or adjust the pace of selected sections. Review suggested highlights yourself. AI interpolation is optional and generated sections remain identifiable.", "options": [("Real time / story rhythm", "Choose"), ("Growth highlight candidates", "You confirm"), ("On-device AI interpolation", "Off by default")]},
+            {"label": "The look", "title": "Smoother light<br>on true leaf color", "body": "Choose reference-area deflicker, color alignment, and plant color protection. See the crop cost of stabilization, then decide what to apply.", "options": [("Exposure & color correction", "Optional"), ("Plant color protection", "Optional"), ("Stabilization & crop", "Preview first")]},
+            {"label": "The pace", "title": "Real time<br>or a story rhythm", "body": "Organize the film by actual photo times or adjust the pace of selected sections. Review suggested highlights yourself. AI interpolation is optional and generated sections remain identifiable.", "options": [("Real time / story rhythm", "Choose"), ("Growth highlight candidates", "You confirm"), ("On-device AI interpolation", "Off by default")]},
         ],
         "ai_note": "AI creates intermediate images; it can distort leaves or invent transitions. It does not measure growth or replace the original photos. With or without correction, your source photos remain available in the app.",
-        "data_label": "A record you can take care of", "data_title": "Keep the archive.<br>Know where it goes.",
+        "data_label": "A record you can take care of", "data_title": "Keep the archive<br>and know where it goes.",
         "data_intro": "Photos and records live in the app’s device storage. Make a local backup, export a film, or choose a private iCloud backup when you want another copy.",
         "data_notes": [
             ("A portable local backup", "Export a .plantbackup archive. Recovery checks its files and restores an independent copy; it does not merge or replace an existing plant record."),
@@ -71,7 +71,7 @@ HOME = {
         "closing_title": "Make room for a little growth.", "closing_body": "Plant Journal is available for iPhone and iPad on the U.S. App Store. For questions about the app, contact support.", "closing_cta": "Contact support",
     },
     "zh": {
-        "title": "植物记录 — 把慢慢生长，留成一段影片",
+        "title": "植物记录：把慢慢生长，留成一段影片",
         "description": "用熟悉的机位拍下植物的变化，记录养护与日常，再把照片制作成可控制节奏的成长延时。适用于 iPhone 与 iPad，已在美区 App Store 上架。",
         "eyebrow": "为那些差一点错过的变化",
         "headline": "慢慢生长，<br>好好留下。",

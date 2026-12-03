@@ -75,7 +75,7 @@ def footer(locale, page, is_root=False):
         for key in PAGES_KEYS
     )
     return f"""<footer class="site-footer"><div class="wrap">
-<div class="footer-top"><div><a class="wordmark" href="{home_href}" data-i18n="name">{t['name']}</a><p style="font-size:12px;color:var(--muted);margin-top:8px" data-i18n="foot.tagline">{t['footer']}</p></div><nav class="footer-links" aria-label="{'Information' if locale == 'en' else '网站信息'}">{nav}</nav></div>
+<div class="footer-top"><div><a class="wordmark" href="{home_href}" data-i18n="name">{t['name']}</a><p class="footer-tagline" data-i18n="foot.tagline">{t['footer']}</p></div><nav class="footer-links" aria-label="{'Information' if locale == 'en' else '网站信息'}">{nav}</nav></div>
 <div class="footer-bottom"><p data-i18n="foot.copy">© 2026 {t['copyright']}</p><p data-i18n="foot.note">{t['site_note']}</p></div>
 </div></footer>"""
 
@@ -125,7 +125,7 @@ def home(locale, is_root=False):
         for i, (a, b) in enumerate(c['bands'])
     )
     steps = "".join(
-        f'<article class="step"><span class="number">0{i+1}</span><h3 data-i18n="step.{i}.t">{escape(a)}</h3><p data-i18n="step.{i}.d">{escape(b)}</p></article>'
+        f'<li class="step"><h3 data-i18n="step.{i}.t">{escape(a)}</h3><p data-i18n="step.{i}.d">{escape(b)}</p></li>'
         for i, (a, b) in enumerate(c['steps'])
     )
     features = "".join(
@@ -139,7 +139,7 @@ def home(locale, is_root=False):
             for oi, (a, b) in enumerate(card['options'])
         )
         cards += (
-            f'<article class="edit-card"><span class="small-label" data-i18n="ec.{ci}.l">{card["label"]}</span>'
+            f'<article class="edit-card">'
             f'<h3 data-i18n-html="ec.{ci}.t">{card["title"]}</h3><p data-i18n="ec.{ci}.b">{card["body"]}</p>'
             f'<ul class="settings-list">{options}</ul></article>'
         )
@@ -149,18 +149,19 @@ def home(locale, is_root=False):
     )
     sup_href = link(locale, "support", "", is_root)
     priv_href = link(locale, "privacy", "", is_root)
+    ext_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>'
     body = f"""<main id="main">
 <div class="wrap"><section class="hero" aria-labelledby="hero-title">
-<div class="hero-copy"><p class="eyebrow" data-i18n="hero.eyebrow">{c['eyebrow']}</p><h1 id="hero-title" data-i18n-html="hero.h1">{c['headline']}</h1><p data-i18n="hero.intro">{c['intro']}</p>
-<div class="actions"><a class="button" href="{APP_STORE_URL}" data-i18n="hero.cta">{c['cta']}</a><a class="button secondary" href="{sup_href}" data-subpage="support" data-i18n="hero.sec">{c['secondary']}</a></div><span class="status" data-i18n="status">{t['status']} · iPhone & iPad</span></div>
+<div class="hero-copy"><h1 id="hero-title" data-i18n-html="hero.h1">{c['headline']}</h1><p data-i18n="hero.intro">{c['intro']}</p>
+<div class="actions"><a class="button" href="{APP_STORE_URL}"><span data-i18n="hero.cta">{c['cta']}</span>{ext_svg}</a><a class="button secondary" href="{sup_href}" data-subpage="support" data-i18n="hero.sec">{c['secondary']}</a></div><span class="status" data-i18n="status">{t['status']} on iPhone &amp; iPad</span></div>
 <figure class="hero-visual"><div class="photo-stage"><img src="{prefix}assets/reference-plant.jpg" width="900" height="676" alt="{c['photo_alt']}" fetchpriority="high"><div class="viewfinder" aria-hidden="true"></div><div class="frame-label" aria-hidden="true"><div><strong data-i18n="hero.frameT">{c['frame_title']}</strong><span data-i18n="hero.frameS">{c['frame_sub']}</span></div><i class="crosshair"></i></div></div><figcaption class="visual-caption" data-i18n="hero.cap">{c['photo_caption']}</figcaption></figure>
 </section><div class="intro-band">{bands}</div>
-<section class="workflow" id="workflow" aria-labelledby="workflow-title"><div class="section-heading"><div><p class="eyebrow" data-i18n="wf.label">{c['workflow_label']}</p><h2 id="workflow-title" data-i18n-html="wf.title">{c['workflow_title']}</h2></div><p data-i18n="wf.intro">{c['workflow_intro']}</p></div><div class="workflow-grid">{steps}</div></section></div>
-<section class="dark-section" aria-labelledby="alignment-title"><div class="wrap detail-grid"><div class="detail-copy"><p class="eyebrow" data-i18n="al.label">{c['alignment_label']}</p><h2 id="alignment-title" data-i18n-html="al.title">{c['alignment_title']}</h2><p data-i18n="al.intro">{c['alignment_intro']}</p><ul class="feature-list">{features}</ul></div>
-<figure class="screenshot-figure"><div class="phone-frame"><img id="pj-ref-shot" src="{prefix}assets/{screenshot_file}" width="1206" height="2622" loading="lazy" alt="{c['screenshot_alt']}"></div><figcaption data-i18n="shot.cap">{screenshot_caption}</figcaption></figure></div></section>
-<div class="wrap"><section class="editing" id="editing" aria-labelledby="editing-title"><div class="section-heading"><div><p class="eyebrow" data-i18n="ed.label">{c['edit_label']}</p><h2 id="editing-title" data-i18n-html="ed.title">{c['edit_title']}</h2></div><p data-i18n="ed.intro">{c['edit_intro']}</p></div><div class="edit-grid">{cards}</div><p class="visual-caption" style="max-width:850px;margin-top:22px" data-i18n="ai.note">{c['ai_note']}</p></section>
-<section class="data-section" id="data" aria-labelledby="data-title"><div class="data-grid"><div><p class="eyebrow" data-i18n="da.label">{c['data_label']}</p><h2 id="data-title" data-i18n-html="da.title">{c['data_title']}</h2><p data-i18n="da.intro">{c['data_intro']}</p><a class="text-link" href="{priv_href}" data-subpage="privacy" data-i18n="da.link">{c['data_link']} ↗</a></div><ul class="data-notes">{notes}</ul></div></section>
-<section class="closing" aria-labelledby="closing-title"><div><p class="eyebrow" data-i18n="cl.label">{c['closing_label']}</p><h2 id="closing-title" data-i18n="cl.title">{c['closing_title']}</h2><p data-i18n="cl.body">{c['closing_body']}</p></div><a class="button" href="{sup_href}#contact" data-subpage="support" data-hash="#contact" data-i18n="cl.cta">{c['closing_cta']}</a></section></div>
+<section class="workflow" id="workflow" aria-labelledby="workflow-title"><div class="section-heading"><h2 id="workflow-title" data-i18n-html="wf.title">{c['workflow_title']}</h2><p data-i18n="wf.intro">{c['workflow_intro']}</p></div><ol class="workflow-grid">{steps}</ol></section></div>
+<section class="dark-section" aria-labelledby="alignment-title"><div class="wrap detail-grid"><div class="detail-copy"><h2 id="alignment-title" data-i18n-html="al.title">{c['alignment_title']}</h2><p data-i18n="al.intro">{c['alignment_intro']}</p><ul class="feature-list">{features}</ul></div>
+<figure class="screenshot-figure"><div class="device-shot"><img id="pj-ref-shot" src="{prefix}assets/{screenshot_file}" width="1206" height="2622" loading="lazy" alt="{c['screenshot_alt']}"></div><figcaption data-i18n="shot.cap">{screenshot_caption}</figcaption></figure></div></section>
+<div class="wrap"><section class="editing" id="editing" aria-labelledby="editing-title"><div class="section-heading"><h2 id="editing-title" data-i18n-html="ed.title">{c['edit_title']}</h2><p data-i18n="ed.intro">{c['edit_intro']}</p></div><div class="edit-grid">{cards}</div><p class="visual-caption ai-note" data-i18n="ai.note">{c['ai_note']}</p></section>
+<section class="data-section" id="data" aria-labelledby="data-title"><div class="data-grid"><div><h2 id="data-title" data-i18n-html="da.title">{c['data_title']}</h2><p data-i18n="da.intro">{c['data_intro']}</p><a class="text-link" href="{priv_href}" data-subpage="privacy"><span data-i18n="da.link">{c['data_link']}</span>{ext_svg}</a></div><ul class="data-notes">{notes}</ul></div></section>
+<section class="closing" aria-labelledby="closing-title"><div><h2 id="closing-title" data-i18n="cl.title">{c['closing_title']}</h2><p data-i18n="cl.body">{c['closing_body']}</p></div><a class="button" href="{sup_href}#contact" data-subpage="support" data-hash="#contact"><span data-i18n="cl.cta">{c['closing_cta']}</span>{ext_svg}</a></section></div>
 </main>"""
     return document(locale, "", c['title'], c['description'], body, is_root=is_root)
 
@@ -176,10 +177,10 @@ def policy(locale, page):
         parts.append(f'<section id="{key}"><h2>{escape(title)}</h2>{body}</section>')
     related = ('See also: ' if locale == 'en' else '另见：') + ' · '.join(f'<a href="{link(locale, key, page)}" data-subpage="{key}" data-i18n="foot.{key}">{t[key]}</a>' for key in PAGES_KEYS if key != page)
     body = f"""<main id="main"><div class="wrap">
-<header class="document-header"><p class="eyebrow" data-i18n="name">{t['name']}</p><h1 data-i18n="doc.{page}">{c['title']}</h1><p>{c['intro']}</p><p class="date">{t['updated']} · {UPDATED[locale]}</p></header>
+<header class="document-header"><h1 data-i18n="doc.{page}">{c['title']}</h1><p>{c['intro']}</p><p class="date">{t['updated']}: {UPDATED[locale]}</p></header>
 <div class="document-grid"><nav class="toc" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav><div class="prose">{''.join(parts)}<p class="visual-caption">{related}</p></div></div>
 </div></main>"""
-    return document(locale, page, c['title'] + ' — ' + t['name'], c['intro'], body)
+    return document(locale, page, c['title'] + ': ' + t['name'], c['intro'], body)
 
 
 def build():
